@@ -8,8 +8,7 @@ class calculadora:
 
         #Caixa de Digitação 1
         self.frame1 = Frame(self.janela)
-        self.frame1['height']='50'
-        self.frame1['width']='50'
+        self.frame1.pack(pady=10)
         self.frame1.pack()
 
         self.valor1 = Label(self.frame1, text='Valor1 :')
@@ -19,8 +18,7 @@ class calculadora:
 
         #Caixa de Digitação 2
         self.frame2 = Frame (self.janela)
-        self.frame2['height']='50'
-        self.frame2['width']='50'
+        self.frame2.pack(pady=10)
         self.frame2.pack()
 
         self.valor2 = Label(self.frame2, text='Valor2 :')
@@ -30,8 +28,7 @@ class calculadora:
 
         #Botões de Operações
         self.frame3 = Frame (self.janela)
-        self.frame3['height']='50'
-        self.frame3['width']='50'
+        self.frame3.pack(pady=10)
         self.frame3.pack()
 
         self.bsoma = Button(self.frame3)
@@ -72,6 +69,7 @@ class calculadora:
 
         #Resultado da Operação
         self.frame4 = Frame(self.janela)
+        self.frame4.pack(pady=10)
         self.frame4.pack()
 
         self.resultado = Label (self.frame4, text="=")
@@ -81,24 +79,23 @@ class calculadora:
 
         #Botões Limpar e Sair
         self.frame5 = Frame(self.janela)
+        self.frame4.pack(pady=10)
         self.frame5.pack()
 
-        self.limpar = Button(self.frame5)
+        self.limpar = Button(self.frame5, text='Limpar', command=self.limparr)
         self.limpar['text']='Limpar'
         self.limpar['fg']='green'
         self.limpar['bg']='white'
         self.limpar['width'] = 7
         self.limpar['height'] = 1
-        self.limpar['command']=self.limparr
         self.limpar.pack(side = LEFT)
 
-        self.sair = Button(self.frame5)
+        self.sair = Button(self.frame5, text='Sair', command=self.sairr)
         self.sair['text']='Sair'
         self.sair['fg']='green'
         self.sair['bg']='white'
         self.sair['width'] = 7
         self.sair['height'] = 1
-        self.sair['command']=self.sairr
         self.sair.pack(side = LEFT)
 
 
@@ -130,6 +127,7 @@ class calculadora:
 
     def limparr(self):
         self.caixa1.delete(0, END)
+        self.caixa2.delete(0, END)
         self.resultado['text'] = '='
 
     def sairr(self):
